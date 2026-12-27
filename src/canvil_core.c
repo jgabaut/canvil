@@ -44,7 +44,7 @@ const SemVer MIN_AMBOSO_V_ANVILCUSTOM_RECIPES = {
     .major = 2, .minor = 2, .patch = 0,
 };
 
-SemVer supported_anvil_versions[20] = {
+SemVer supported_anvil_versions[21] = {
     { .major = 2, .minor = 0, .patch = 0 },
     MIN_AMBOSO_V_EXTENSIONS,
     MIN_AMBOSO_V_KERN,
@@ -65,6 +65,7 @@ SemVer supported_anvil_versions[20] = {
     { .major = 2, .minor = 1, .patch = 4 },
     { .major = 2, .minor = 1, .patch = 5 },
     MIN_AMBOSO_V_ANVILCUSTOM_RECIPES,
+    { .major = 2, .minor = 2, .patch = 1 },
 };
 
 // Function to validate SemVer string
