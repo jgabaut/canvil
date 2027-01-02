@@ -20,9 +20,9 @@
 
 #define CANVIL_MAJOR 0
 #define CANVIL_MINOR 1
-#define CANVIL_PATCH 8
+#define CANVIL_PATCH 9
 
-#define EXPECTED_AMBOSO_API_LEVEL "2.2.1"
+#define EXPECTED_AMBOSO_API_LEVEL "2.2.3"
 
 #ifndef _WIN32
 #include <regex.h>
@@ -40,6 +40,33 @@ typedef struct SemVer {
     int32_t patch;
 } SemVer;
 
+typedef struct Anvil_Command_Arg {
+    const char* name;
+    const char* desc;
+    const bool req;
+} Anvil_Command_Arg;
+
+typedef struct Anvil_Command_Flag {
+    const char* name;
+    const char* desc;
+    const bool req;
+    const char* valname;
+    const char* valdesc;
+} Anvil_Command_Flag;
+
+typedef struct Anvil_Command {
+    const char* name;
+    const char* desc;
+    const Anvil_Command_Arg* args;
+    const size_t args_len;
+    const Anvil_Command_Flag* flags;
+    const size_t flags_len;
+    const struct Anvil_Command** childs;
+    const size_t childs_len;
+} Anvil_Command;
+
+extern Anvil_Command canvil_cli_commands[10];
+
 #define SemVer_Fmt "%" PRId32 ".%" PRId32 ".%" PRId32
 
 #define SemVer_Arg(s) s.major, s.minor, s.patch
@@ -50,7 +77,7 @@ extern const SemVer MIN_AMBOSO_V_TREEGEN;
 extern const SemVer MIN_AMBOSO_V_ANVILPY_KERN;
 extern const SemVer MIN_AMBOSO_V_REFUSE_TI;
 extern const SemVer MIN_AMBOSO_V_ANVILCUSTOM_RECIPES;
-extern SemVer supported_anvil_versions[21];
+extern SemVer supported_anvil_versions[23];
 
 typedef enum Canvil_Tag_Type {
     CANVIL_BASE_TAG = 0,
@@ -140,7 +167,7 @@ static const int CANVIL_API_VERSION_INT =
 /**
  * Defines current API version string.
  */
-static const char CANVIL_API_VERSION_STRING[] = "0.1.8"; /**< Represents current version with MAJOR.MINOR.PATCH format.*/
+static const char CANVIL_API_VERSION_STRING[] = "0.1.9"; /**< Represents current version with MAJOR.MINOR.PATCH format.*/
 
 /**
  * Defines current OS string.

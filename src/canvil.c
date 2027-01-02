@@ -35,6 +35,15 @@ void canvil_help(char* progname)
     printf("Options:\n  -D, --amboso-dir <BIN_DIR>         Specify the directory to host tags [default: ./bin]\n  -I, --builds-dir <BUILDS_DIR>      Specify the directory to host build [default: .]\n  -O, --stego-dir <STEGO_DIR>        Specify the directory to host stego.lock file [default: wd, BIN_DIR]\n  -K, --kazoj-dir <TESTS_DIR>        Specify the directory to host tests\n  -S, --source <SOURCE_NAME>         Specify the source name\n  -E, --execname <EXEC_NAME>         Specify the target executable name\n  -M, --maketag <MAKE_MINTAG>        Specify min tag using make as build/clean step\n  -a, --anvil-version <AMBOSO_VERS>  Specify amboso version to use\n  -k, --anvil-kern <AMBOSO_KERN>     Specify amboso kern to use\n  -G, --gen-c-header <C_HEADER_DIR>  Generate anvil C header for passed dir\n  -x, --linter <LINT_TARGET>         Act as stego linter for passed file\n  -T, --test                         Specify test mode\n  -B, --base                         Specify base mode\n  -g, --git                          Specify git mode\n  -t, --testmacro                    Specify test macro mode\n  -i, --init                         Build all tags for current mode\n  -p, --purge                        Delete binaries for all tags for current mode\n  -d, --delete                       Delete binary for passed tag\n  -b, --build                        Build binary for passed tag\n  -r, --run                          Run binary for passed tag\n  -l, --list                         Print supported tags for current mode\n  -L, --list-all                     Print supported tags for all modes\n  -q, --quiet                        Less output\n  -s, --silent                       Almost no output\n  -V, --verbose <VERBOSE>            More output [default: 3]\n  -w, --watch                        Report timer\n  -v, --version                      Print current version and quit\n  -W, --warranty                     Print warranty info and quit\n  -X, --no-gitcheck                  Ignore git mode checks\n  -J, --logged                       Output to log file\n  -P, --no-color                     Disable color output\n  -F, --force                        Enable force build\n  -R, --no-rebuild                   Disable calling make rebuild\n  -C, --config <CONFIG_ARG>          Pass configuration argument\n  -Z, --cflags <CFLAGS>              Pass CFLAGS for single file mode\n  -e, --strict                       Turn off extensions to 2.0\n  -h, --help                         Print help\n");
 }
 
+void canvil_smart_help(char* progname, const char** args, size_t argc)
+{
+    if (argc == 1) {
+        printf("TODO: basic subcommand print\n");
+    } else {
+        printf("TODO: deep subcommand print\n");
+    }
+}
+
 #ifdef CANVIL_NOGIT2
 int canvil_nogit_status(void){
     /*
@@ -829,7 +838,16 @@ int canvil_main(int argc, char** argv, Koliseo* default_kls)
     //Subcommands
     if (count_args > 0) {
         if (!strcmp(argv[argc - count_args], "help")) {
-            canvil_help(argv[0]);
+            switch (count_args) {
+                case 1: {
+                    canvil_help(argv[0]);
+                }
+                break;
+                default: {
+                    canvil_smart_help(argv[0], (const char**)&(argv[(argc - count_args) +1]), count_args -1);
+                }
+                break;
+            }
             return 0;
         } else if (!strcmp(argv[argc - count_args], "init")) {
             if (count_args < 2) {

@@ -44,7 +44,7 @@ const SemVer MIN_AMBOSO_V_ANVILCUSTOM_RECIPES = {
     .major = 2, .minor = 2, .patch = 0,
 };
 
-SemVer supported_anvil_versions[21] = {
+SemVer supported_anvil_versions[23] = {
     { .major = 2, .minor = 0, .patch = 0 },
     MIN_AMBOSO_V_EXTENSIONS,
     MIN_AMBOSO_V_KERN,
@@ -66,6 +66,119 @@ SemVer supported_anvil_versions[21] = {
     { .major = 2, .minor = 1, .patch = 5 },
     MIN_AMBOSO_V_ANVILCUSTOM_RECIPES,
     { .major = 2, .minor = 2, .patch = 1 },
+    { .major = 2, .minor = 2, .patch = 2 },
+    { .major = 2, .minor = 2, .patch = 3 },
+};
+
+const Anvil_Command_Arg build_args = {
+    .name = "TAG", .desc = "Tag to build"
+};
+const Anvil_Command_Arg delete_args = {
+    .name = "TAG", .desc = "Tag to delete"
+};
+const Anvil_Command_Arg run_args = {
+    .name = "TAG", .desc = "Tag to run"
+};
+const Anvil_Command_Arg cgen_args[] = {
+    {.name = "DIRNAME", .desc = "Dir"},
+    {.name = "TAG", .desc = "Tag"},
+};
+const Anvil_Command_Arg test_args = {
+    .name = "TESTNAME", .desc = "Testname",
+};
+const Anvil_Command_Flag test_flags[] = {
+    {.name = "b", .desc = "BB"},
+    {.name = "l", .desc = "LL"},
+};
+const Anvil_Command_Arg init_args = {
+    .name = "TARG", .desc = "Targ",
+};
+const Anvil_Command_Flag init_flags = {
+    .name = "-k", .desc = "kern", .valname = "KERN", .valdesc = "kern"
+};
+const Anvil_Command_Arg stego_args[] = {
+    {.name = "COMMAND", .desc = "Cmd"},
+    {.name = "FILE", .desc = "File"},
+};
+const Anvil_Command_Arg stego_parse_args = {
+    .name = "FILE", .desc = "File",
+};
+const Anvil_Command_Arg stego_lint_args = {
+    .name = "FILE", .desc = "File",
+};
+const Anvil_Command_Arg stego_lex_args = {
+    .name = "FILE", .desc = "File",
+};
+const Anvil_Command stego_childs[] = {
+    {
+        .name = "parse",
+        .desc = "parses",
+        .args = &stego_parse_args,
+        .args_len = 1,
+    },
+    {
+        .name = "lint",
+        .desc = "lints",
+        .args = &stego_lint_args,
+        .args_len = 1,
+    },
+    {
+        .name = "lex",
+        .desc = "lexs",
+        .args = &stego_lex_args,
+        .args_len = 1,
+    },
+};
+
+Anvil_Command canvil_cli_commands[10] = {
+    {
+        .name = "build",
+        .desc = "Builds",
+        .args = &build_args,
+        .args_len = 1,
+    },
+    {
+        .name = "delete",
+        .desc = "Deletes",
+        .args = &delete_args,
+        .args_len = 1,
+    },
+    {
+        .name = "run",
+        .desc = "Runs",
+        .args = &run_args,
+        .args_len = 1,
+    },
+    {
+        .name = "init",
+        .desc = "Inits",
+        .args = &init_args,
+        .args_len = sizeof(init_args),
+        .flags = &init_flags,
+        .flags_len = sizeof(init_flags),
+    },
+    {
+        .name = "cgen",
+        .desc = "Cgens",
+        .args = cgen_args,
+        .args_len = sizeof(cgen_args),
+    },
+    {
+        .name = "test",
+        .desc = "Tests",
+        .args = &test_args,
+        .args_len = sizeof(test_args),
+        .flags = test_flags,
+        .flags_len = sizeof(test_flags),
+    },
+    {
+        .name = "stego",
+        .desc = "Stegoes",
+        .args = stego_args,
+        .args_len = sizeof(stego_args),
+        .childs = (const Anvil_Command**)&stego_childs,
+        .childs_len = sizeof(stego_childs),
+    },
 };
 
 // Function to validate SemVer string
